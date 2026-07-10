@@ -27,5 +27,5 @@
     "Run 'npm run lint' and confirm no linting errors"
   ],
   "blocked_reason": null,
-  "findings": "Build and lint pass cleanly. All new UI elements use existing CSS variable theming (success color for green accents). The settings modal allows toggling selection off by clicking the already-selected card."
+  "findings": "Build and lint pass cleanly. All new UI elements use existing CSS variable theming (success color for green accents). The settings modal allows toggling selection off by clicking the already-selected card. Post-review fixes applied: (1) useUserCategory rewritten to useSyncExternalStore pattern matching useHabits to avoid hydration mismatch, (2) suggestion chips only fill when input is empty, (3) role=dialog moved from backdrop to inner card in both modals."
 }
