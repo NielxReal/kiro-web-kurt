@@ -1,0 +1,41 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Implement the complete Daily Habit Tracker application: all components, state management with localStorage, dark/light mode toggle, responsive design, streak tracking, and 30-day calendar heatmap.",
+  "status": "completed",
+  "steps": [
+    "Create app/components/types.ts with the Habit interface: { id: string, name: string, emoji: string, createdAt: string, completedDates: string[] }",
+    "Create app/components/useHabits.ts custom hook that manages habit state with React useState + localStorage sync. Include functions: addHabit, editHabit, deleteHabit, toggleHabitCompletion. Load from localStorage on mount, save on every change. Key: 'habits' in localStorage.",
+    "Create app/components/useTheme.ts custom hook for dark/light mode toggle. Store preference in localStorage key 'theme'. Apply 'dark' class to <html> element.",
+    "Create app/components/HabitCard.tsx - individual habit card with: emoji display, habit name, toggle completion checkbox with Framer Motion animation (checkmark + color change), streak display (fire emoji + consecutive days), longest streak display, edit and delete action buttons. Use Lucide React icons for edit/delete.",
+    "Create app/components/AddHabitModal.tsx - modal/dialog for creating and editing habits. Fields: habit name (max 50 chars input), emoji picker (grid of common emojis to select from). Framer Motion for modal open/close animation. Support both 'add' and 'edit' modes.",
+    "Create app/components/HabitList.tsx - the main daily view showing all habits as HabitCards. Show today's date prominently. Include the 'Add Habit' button (prominent, styled as FAB on mobile). Show empty state message when no habits exist.",
+    "Create app/components/CalendarHeatmap.tsx - 30-day calendar grid showing completion history. Color intensity based on how many habits were completed that day (lighter = fewer, darker = more). Show date labels. Display overall completion percentage. Tooltip on hover/tap showing which habits were completed that day.",
+    "Create app/components/StatsPanel.tsx - overall statistics: total habits, today's completion rate, best overall streak, total completions this week/month.",
+    "Create app/components/StreakDisplay.tsx - reusable streak display component showing fire emoji + current streak days + longest streak.",
+    "Create app/components/DeleteConfirmModal.tsx - confirmation dialog before deleting a habit. Framer Motion animation.",
+    "Create app/components/ThemeToggle.tsx - sun/moon icon button to toggle dark/light mode using the useTheme hook.",
+    "Replace app/page.tsx content with the full habit tracker app. Use 'use client' directive. Compose all components: Header (title 'Habit Tracker', today's date, overall completion %, theme toggle), main section (HabitList), stats section (CalendarHeatmap + StatsPanel). Responsive layout: single column on mobile, multi-column on desktop.",
+    "Ensure all streak calculations are correct: streak = consecutive days completed ending at yesterday or today. If today is not yet completed but yesterday was, streak continues. If a day is missed, streak resets. Use date-fns for all date operations.",
+    "Ensure responsive design: mobile (< 640px) single column full-width cards, tablet (640-1024px) two-column grid, desktop (> 1024px) centered max-width container.",
+    "Run npm run build to verify everything compiles without errors"
+  ],
+  "acceptance_criteria": [
+    "npm run build succeeds without errors",
+    "app/page.tsx contains 'use client' directive and renders the complete habit tracker",
+    "Users can create habits with name (max 50 chars) and emoji",
+    "Users can toggle habit completion for today with visual animation",
+    "Streak counter displays consecutive days and longest streak",
+    "30-day calendar heatmap shows completion history with color intensity",
+    "Delete requires confirmation modal",
+    "Edit allows changing name and emoji",
+    "Dark/light mode toggle works",
+    "Data persists in localStorage",
+    "Responsive layout across mobile, tablet, and desktop breakpoints"
+  ],
+  "verification": [
+    "Run: export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd /projects/sandbox/kiro-web-kurt && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": "All components built and verified. Used lazy initialization for useState to avoid the react-hooks/set-state-in-effect lint error (React 19 strict mode). Dark mode uses .dark class on html element instead of prefers-color-scheme media query. Removed unused import (subDays) from StatsPanel. The CalendarHeatmap uses sm:grid-cols-15 which requires Tailwind arbitrary values. Build and lint pass cleanly."
+}

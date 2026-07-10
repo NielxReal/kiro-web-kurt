@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-003",
+  "type": "fix",
+  "description": "Address all 7 issues from the code review: hydration flash, stale modal state, focus trap and ARIA roles, tooltip viewport clipping, useMemo optimization, aria-modal/role=dialog, and DST-unsafe streak calculation. Also fix dark mode flash.",
+  "status": "completed",
+  "steps": [
+    "Fix useHabits.ts hydration safety - use useEffect to set mounted flag, return as isLoaded",
+    "Fix AddHabitModal.tsx stale form state - add useEffect keyed to editHabit?.id and isOpen",
+    "Fix AddHabitModal.tsx and DeleteConfirmModal.tsx - add role=dialog, aria-modal=true, Escape key handler, focus trap",
+    "Fix StreakDisplay.tsx - replace Math.round ms division with differenceInCalendarDays from date-fns",
+    "Fix CalendarHeatmap.tsx - add useMemo for day computations, fix tooltip viewport clamping",
+    "Fix useTheme.ts and layout.tsx - add inline script in head to prevent dark mode flash",
+    "Run build to verify all changes compile"
+  ],
+  "acceptance_criteria": [
+    "useHabits returns isLoaded=false until after mount useEffect runs",
+    "AddHabitModal resets form fields when editHabit prop changes",
+    "Both modals have role=dialog, aria-modal=true, Escape key closes them",
+    "StreakDisplay uses differenceInCalendarDays instead of ms math",
+    "CalendarHeatmap uses useMemo and clamps tooltip position to viewport",
+    "Dark mode class is applied before first paint via inline script",
+    "npm run build succeeds"
+  ],
+  "verification": [
+    "Run: export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd /projects/sandbox/kiro-web-kurt && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": "All 7 review issues addressed. Used useSyncExternalStore for hydration-safe isLoaded flag in useHabits (avoids setState-in-effect lint rule). Used key-based remount pattern for AddHabitModal form state reset (avoids both setState-in-effect and refs-during-render lint rules). Added role=dialog, aria-modal, Escape key, and focus trap to both modals. Replaced DST-unsafe ms division with differenceInCalendarDays. Added useMemo for CalendarHeatmap computations and viewport-clamped tooltip. Added inline script in layout.tsx head for dark mode flash prevention. Build and lint pass cleanly."
+}

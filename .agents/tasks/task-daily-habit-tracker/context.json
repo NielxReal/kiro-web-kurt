@@ -1,0 +1,24 @@
+{
+  "project_type": "Next.js 16 App Router with React 19, adapted to serve as a single-page habit tracker app",
+  "language": "TypeScript",
+  "build_system": "Next.js with npm scripts. Node/npm accessed via nvm: export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\"",
+  "test_framework": "No test framework currently set up. Verification is via successful build.",
+  "build_command": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd /projects/sandbox/kiro-web-kurt && npm run build",
+  "test_command": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd /projects/sandbox/kiro-web-kurt && npm run lint",
+  "verification_instructions": "1. Run npm install to ensure all deps are present. 2. Run npm run build to ensure no TypeScript or build errors. 3. Run npm run lint to check for lint issues.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && cd /projects/sandbox/kiro-web-kurt && npm install",
+  "environment_constraints": "Node v22 via nvm (must source nvm.sh before any npm/node commands). OPEN_INTERNET network mode. No test framework set up. No Docker needed.",
+  "contribution_requirements": "AGENTS.md says to read node_modules/next/dist/docs/ before writing code, but that directory does not exist in the installed version. Use standard Next.js 16 App Router patterns with 'use client' for client components.",
+  "key_patterns": "Next.js App Router with app/ directory. Tailwind CSS 4 via @tailwindcss/postcss. globals.css uses @import 'tailwindcss' and @theme inline block for CSS variables. Layout uses Geist font. tsconfig has @/* path alias mapping to project root.",
+  "relevant_files": [
+    "app/page.tsx",
+    "app/layout.tsx",
+    "app/globals.css",
+    "next.config.ts",
+    "postcss.config.mjs",
+    "tsconfig.json",
+    "package.json"
+  ],
+  "directory_structure": "Root: config files (next.config.ts, tsconfig.json, postcss.config.mjs, eslint.config.mjs). app/: layout.tsx (root layout with Geist fonts), page.tsx (home page), globals.css (Tailwind + CSS vars), favicon.ico. public/: SVG assets."
+}
