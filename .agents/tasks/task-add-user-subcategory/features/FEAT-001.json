@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "feat",
   "description": "Add user sub-category profile feature with settings modal, persistent category selection, header display, and category-aware habit suggestions",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create app/components/useUserCategory.ts - a custom hook (following the useTheme.ts pattern) that manages the user's selected sub-category. It should: read/write localStorage key 'userCategory', support values 'student' | 'professional' | null, expose the current category and a setter function. Make the type extensible (use a union type that can be expanded later).",
     "Create app/components/SettingsModal.tsx - a modal component following the exact pattern of AddHabitModal.tsx (AnimatePresence, motion.div backdrop, focus trap, Escape to close). The modal should: display two card-style options side by side ('Student' with graduation cap emoji and 'Working Professional' with briefcase emoji), highlight the selected card with a green border/glow (use the primary color variables), have a clear/reset option if a category is already selected, match the existing dark theme styling (use bg-background, border-border, text-foreground classes).",
@@ -27,5 +27,5 @@
     "Run 'npm run lint' and confirm no linting errors"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Build and lint pass cleanly. All new UI elements use existing CSS variable theming (success color for green accents). The settings modal allows toggling selection off by clicking the already-selected card."
 }
