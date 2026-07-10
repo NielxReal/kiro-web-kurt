@@ -3,11 +3,41 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-light: #e0e7ff;
+  --secondary: #8b5cf6;
+  --secondary-hover: #7c3aed;
+  --secondary-light: #ede9fe;
+  --success: #22c55e;
+  --success-hover: #16a34a;
+  --success-light: #dcfce7;
+  --streak: #f59e0b;
+  --streak-hover: #d97706;
+  --streak-light: #fef3c7;
+  --muted: #6b7280;
+  --muted-light: #f3f4f6;
+  --border: #e5e7eb;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-light: var(--secondary-light);
+  --color-success: var(--success);
+  --color-success-hover: var(--success-hover);
+  --color-success-light: var(--success-light);
+  --color-streak: var(--streak);
+  --color-streak-hover: var(--streak-hover);
+  --color-streak-light: var(--streak-light);
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -16,6 +46,21 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --primary-light: #1e1b4b;
+    --secondary: #a78bfa;
+    --secondary-hover: #8b5cf6;
+    --secondary-light: #2e1065;
+    --success: #4ade80;
+    --success-hover: #22c55e;
+    --success-light: #052e16;
+    --streak: #fbbf24;
+    --streak-hover: #f59e0b;
+    --streak-light: #451a03;
+    --muted: #9ca3af;
+    --muted-light: #1f2937;
+    --border: #374151;
   }
 }
 

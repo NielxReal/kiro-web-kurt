@@ -1,0 +1,7 @@
+{
+  "task_id": "task-daily-habit-tracker",
+  "task_description": "Build a Daily Habit Tracker single-page application within the existing Next.js project. Features include habit CRUD, daily completion toggling with animations, streak tracking, 30-day calendar heatmap, localStorage persistence, dark/light mode, and responsive design.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
