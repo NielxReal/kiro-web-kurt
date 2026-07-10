@@ -1,0 +1,25 @@
+{
+  "project_type": "Next.js 16 habit tracker SPA with client-side state in localStorage",
+  "language": "TypeScript / React 19",
+  "build_system": "Next.js with npm scripts",
+  "test_framework": "None (no tests exist in the project)",
+  "build_command": "npm run build",
+  "test_command": "npm run lint",
+  "verification_instructions": "Run 'npm run build' to verify TypeScript compilation and production build succeed. Run 'npm run lint' for linting.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "MISE_NODE_VERIFY=false mise install node@22 && mise use --global node@22 && cd /projects/sandbox/kiro-web-kurt && npm install",
+  "environment_constraints": "Node.js installed via mise (v22.23.1). npm available. No test framework installed. GPG verification disabled for node install.",
+  "contribution_requirements": "AGENTS.md warns that Next.js 16 may have breaking changes - check node_modules/next/dist/docs/ before writing code (though that directory does not exist in this install).",
+  "key_patterns": "All components are in app/components/. Custom hooks follow 'use*.ts' naming (useHabits.ts, useTheme.ts). Types in types.ts. Components use 'use client' directive. State persisted in localStorage. UI uses Tailwind CSS 4 with custom CSS variables for theming (dark/light). Animations via framer-motion. Icons from lucide-react. Modals use AnimatePresence with backdrop overlay pattern (see AddHabitModal.tsx). The header in page.tsx contains a ThemeToggle button in the top-right area.",
+  "relevant_files": [
+    "app/page.tsx",
+    "app/components/types.ts",
+    "app/components/useHabits.ts",
+    "app/components/useTheme.ts",
+    "app/components/ThemeToggle.tsx",
+    "app/components/AddHabitModal.tsx",
+    "app/components/HabitList.tsx",
+    "app/globals.css"
+  ],
+  "directory_structure": "app/ - main Next.js app directory with page.tsx (main page), layout.tsx (root layout), globals.css (theme variables). app/components/ - all UI components, hooks, and types. public/ - static assets."
+}

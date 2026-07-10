@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Add user sub-category profile feature with settings modal, persistent category selection, header display, and category-aware habit suggestions",
+  "status": "in_progress",
+  "steps": [
+    "Create app/components/useUserCategory.ts - a custom hook (following the useTheme.ts pattern) that manages the user's selected sub-category. It should: read/write localStorage key 'userCategory', support values 'student' | 'professional' | null, expose the current category and a setter function. Make the type extensible (use a union type that can be expanded later).",
+    "Create app/components/SettingsModal.tsx - a modal component following the exact pattern of AddHabitModal.tsx (AnimatePresence, motion.div backdrop, focus trap, Escape to close). The modal should: display two card-style options side by side ('Student' with graduation cap emoji and 'Working Professional' with briefcase emoji), highlight the selected card with a green border/glow (use the primary color variables), have a clear/reset option if a category is already selected, match the existing dark theme styling (use bg-background, border-border, text-foreground classes).",
+    "Update app/page.tsx - add a settings gear icon button (use Settings from lucide-react) next to the ThemeToggle in the header area. Add state for settings modal open/close. Import and render SettingsModal. Also display the selected category as a subtle badge/label near the header (e.g., below the date or next to the title) when a category is selected.",
+    "Update app/components/AddHabitModal.tsx - add a 'Suggestions' section that appears above or below the emoji picker. When a category is selected, show category-specific habit suggestions as clickable chips/buttons. Student defaults: 'Study session', 'Attend class', 'Review notes', 'Exercise', 'Read textbook'. Working Professional defaults: 'Morning routine', 'Exercise', 'Lunch break walk', 'Read', 'Plan tomorrow'. Clicking a suggestion should populate the habit name input. If no category is selected, do not show the suggestions section (no regression).",
+    "Ensure all new UI elements use the existing CSS variable-based theming (--background, --foreground, --primary, --primary-light, --border, --muted, --muted-light) via Tailwind classes so they work in both light and dark modes."
+  ],
+  "acceptance_criteria": [
+    "A settings gear icon is visible in the header next to the theme toggle",
+    "Clicking the gear icon opens a settings modal with two card options: Student and Working Professional",
+    "Selecting a card saves the choice to localStorage under key 'userCategory'",
+    "The selection persists across page refreshes",
+    "The selected sub-category is displayed as a badge/label in the header area",
+    "When adding a new habit with a category selected, suggested habits appear tailored to that category",
+    "If no category is selected, the app behaves identically to before (no suggestions shown, no badge)",
+    "All new UI matches the existing dark/light theme",
+    "npm run build succeeds without errors",
+    "npm run lint passes"
+  ],
+  "verification": [
+    "Run 'npm run build' and confirm it succeeds without TypeScript or compilation errors",
+    "Run 'npm run lint' and confirm no linting errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,0 +1,7 @@
+{
+  "task_id": "task-add-user-subcategory",
+  "task_description": "Add a user profile sub-category feature allowing users to select Student or Working Professional, with persistent storage, UI display, and category-aware habit suggestions.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001"],
+  "blocked_reason": null
+}

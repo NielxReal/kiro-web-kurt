@@ -2,22 +2,27 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
+import { Settings } from "lucide-react";
 import { useHabits } from "./components/useHabits";
 import { useTheme } from "./components/useTheme";
+import { useUserCategory } from "./components/useUserCategory";
 import { Habit } from "./components/types";
 import HabitList from "./components/HabitList";
 import CalendarHeatmap from "./components/CalendarHeatmap";
 import StatsPanel from "./components/StatsPanel";
 import AddHabitModal from "./components/AddHabitModal";
 import DeleteConfirmModal from "./components/DeleteConfirmModal";
+import SettingsModal from "./components/SettingsModal";
 import ThemeToggle from "./components/ThemeToggle";
 
 export default function Home() {
   const { habits, isLoaded, addHabit, editHabit, deleteHabit, toggleHabitCompletion } =
     useHabits();
   const { theme, toggleTheme } = useTheme();
+  const { category, setCategory } = useUserCategory();
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [editingHabit, setEditingHabit] = useState<Habit | null>(null);
   const [deletingHabit, setDeletingHabit] = useState<Habit | null>(null);
 
@@ -72,6 +77,11 @@ export default function Home() {
             <p className="text-sm text-muted">
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </p>
+            {category && (
+              <span className="inline-block mt-1 text-xs font-medium px-2 py-0.5 rounded-full bg-success-light text-success border border-success/30">
+                {category === "student" ? "🎓 Student" : "💼 Professional"}
+              </span>
+            )}
           </div>
           <div className="flex items-center gap-3">
             {habits.length > 0 && (
@@ -82,6 +92,13 @@ export default function Home() {
                 <div className="text-xs text-muted">completed today</div>
               </div>
             )}
+            <button
+              onClick={() => setIsSettingsOpen(true)}
+              className="p-2 rounded-lg bg-muted-light border border-border hover:bg-border transition-colors"
+              aria-label="Open settings"
+            >
+              <Settings className="w-5 h-5 text-muted" />
+            </button>
             <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           </div>
         </div>
@@ -123,6 +140,14 @@ export default function Home() {
         }}
         onSave={handleSaveHabit}
         editHabit={editingHabit}
+        userCategory={category}
+      />
+
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        category={category}
+        setCategory={setCategory}
       />
 
       <DeleteConfirmModal
