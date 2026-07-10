@@ -14,6 +14,8 @@ export function useTheme() {
     return "light";
   });
 
+  // Keep the class in sync with state changes (the initial class is applied
+  // by the inline script in layout.tsx to prevent flash)
   useEffect(() => {
     const root = document.documentElement;
     if (theme === "dark") {

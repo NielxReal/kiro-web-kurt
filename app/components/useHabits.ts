@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { format } from "date-fns";
 import { Habit } from "./types";
 
 const STORAGE_KEY = "habits";
 
 function loadHabits(): Habit[] {
-  if (typeof window === "undefined") return [];
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
@@ -24,18 +23,42 @@ function saveHabits(habits: Habit[]) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
 }
 
-export function useHabits() {
-  const [habits, setHabits] = useState<Habit[]>(() => loadHabits());
-  const isFirstRender = useRef(true);
+// Track whether the client has mounted using useSyncExternalStore
+// This avoids calling setState inside a useEffect
+function subscribeToNothing() {
+  return () => {};
+}
+function getIsClientSnapshot() {
+  return true;
+}
+function getIsClientServerSnapshot() {
+  return false;
+}
 
-  // Save to localStorage on every change (skip the first render to avoid overwriting)
+export function useHabits() {
+  // isLoaded is true only on the client after hydration, false during SSR
+  const isLoaded = useSyncExternalStore(
+    subscribeToNothing,
+    getIsClientSnapshot,
+    getIsClientServerSnapshot
+  );
+
+  const [habits, setHabits] = useState<Habit[]>(() => {
+    if (typeof window === "undefined") return [];
+    return loadHabits();
+  });
+
+  const isFirstRender = useSyncExternalStore(
+    subscribeToNothing,
+    () => false,
+    () => true
+  );
+
+  // Save to localStorage on every change (skip server and initial load)
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+    if (!isLoaded) return;
     saveHabits(habits);
-  }, [habits]);
+  }, [habits, isLoaded]);
 
   const addHabit = useCallback((name: string, emoji: string) => {
     const newHabit: Habit = {
@@ -75,8 +98,8 @@ export function useHabits() {
   }, []);
 
   return {
-    habits,
-    isLoaded: true,
+    habits: isFirstRender ? [] : habits,
+    isLoaded,
     addHabit,
     editHabit,
     deleteHabit,

@@ -1,6 +1,6 @@
 "use client";
 
-import { format, subDays, parseISO } from "date-fns";
+import { format, subDays, parseISO, differenceInCalendarDays } from "date-fns";
 import { Habit } from "./types";
 
 function calculateCurrentStreak(habit: Habit): number {
@@ -37,9 +37,7 @@ function calculateLongestStreak(habit: Habit): number {
   for (let i = 1; i < sorted.length; i++) {
     const prev = parseISO(sorted[i - 1]);
     const curr = parseISO(sorted[i]);
-    const diffDays = Math.round(
-      (curr.getTime() - prev.getTime()) / (1000 * 60 * 60 * 24)
-    );
+    const diffDays = differenceInCalendarDays(curr, prev);
     if (diffDays === 1) {
       current++;
       longest = Math.max(longest, current);

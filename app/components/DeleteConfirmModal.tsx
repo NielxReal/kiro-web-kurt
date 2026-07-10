@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Habit } from "./types";
@@ -17,6 +18,57 @@ export default function DeleteConfirmModal({
   onConfirm,
   onCancel,
 }: DeleteConfirmModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  // Focus trap and focus restoration
+  useEffect(() => {
+    if (isOpen) {
+      previousFocusRef.current = document.activeElement as HTMLElement;
+      const timer = setTimeout(() => {
+        const cancelButton = dialogRef.current?.querySelector<HTMLElement>(
+          'button'
+        );
+        cancelButton?.focus();
+      }, 50);
+      return () => clearTimeout(timer);
+    } else {
+      previousFocusRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onCancel();
+        return;
+      }
+
+      // Focus trap
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusableElements = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button, input, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement?.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement?.focus();
+          }
+        }
+      }
+    },
+    [onCancel]
+  );
+
   if (!habit) return null;
 
   return (
@@ -28,8 +80,13 @@ export default function DeleteConfirmModal({
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
           onClick={onCancel}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-habit-title"
+          onKeyDown={handleKeyDown}
         >
           <motion.div
+            ref={dialogRef}
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
@@ -38,12 +95,16 @@ export default function DeleteConfirmModal({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-foreground">
+              <h2
+                id="delete-habit-title"
+                className="text-lg font-semibold text-foreground"
+              >
                 Delete Habit
               </h2>
               <button
                 onClick={onCancel}
                 className="p-1 rounded-lg hover:bg-muted-light transition-colors"
+                aria-label="Close"
               >
                 <X className="w-5 h-5 text-muted" />
               </button>

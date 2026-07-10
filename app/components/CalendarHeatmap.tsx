@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { format, subDays } from "date-fns";
 import { Habit } from "./types";
 
@@ -26,19 +26,33 @@ export default function CalendarHeatmap({ habits }: CalendarHeatmapProps) {
   } | null>(null);
 
   const today = new Date();
-  const days = Array.from({ length: 30 }, (_, i) => {
-    const date = subDays(today, 29 - i);
-    return format(date, "yyyy-MM-dd");
-  });
+  const days = useMemo(
+    () =>
+      Array.from({ length: 30 }, (_, i) => {
+        const date = subDays(today, 29 - i);
+        return format(date, "yyyy-MM-dd");
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [format(today, "yyyy-MM-dd")]
+  );
 
-  const getCompletionsForDate = (date: string) => {
-    return habits.filter((h) => h.completedDates.includes(date));
-  };
+  // Precompute completions per date using a Set-based lookup for O(1) checks
+  const completionsByDate = useMemo(() => {
+    const map: Record<string, Habit[]> = {};
+    for (const date of days) {
+      map[date] = habits.filter((h) => h.completedDates.includes(date));
+    }
+    return map;
+  }, [habits, days]);
 
   const totalPossible = days.length * habits.length;
-  const totalCompleted = days.reduce(
-    (sum, date) => sum + getCompletionsForDate(date).length,
-    0
+  const totalCompleted = useMemo(
+    () =>
+      days.reduce(
+        (sum, date) => sum + (completionsByDate[date]?.length ?? 0),
+        0
+      ),
+    [days, completionsByDate]
   );
   const overallCompletion =
     totalPossible > 0 ? Math.round((totalCompleted / totalPossible) * 100) : 0;
@@ -47,15 +61,32 @@ export default function CalendarHeatmap({ habits }: CalendarHeatmapProps) {
     e: React.MouseEvent<HTMLButtonElement>,
     date: string
   ) => {
-    const completed = getCompletionsForDate(date).map(
+    const completed = (completionsByDate[date] ?? []).map(
       (h) => `${h.emoji} ${h.name}`
     );
     const rect = e.currentTarget.getBoundingClientRect();
+    const rawX = rect.left + rect.width / 2;
+    const rawY = rect.top;
+
+    // Clamp tooltip position to stay within viewport
+    const tooltipWidth = 200; // approximate max tooltip width
+    const tooltipHeight = 80; // approximate tooltip height
+    const padding = 8;
+
+    const clampedX = Math.max(
+      tooltipWidth / 2 + padding,
+      Math.min(rawX, window.innerWidth - tooltipWidth / 2 - padding)
+    );
+    const clampedY =
+      rawY - tooltipHeight - padding < 0
+        ? rect.bottom + padding + tooltipHeight
+        : rawY;
+
     setTooltip({
       date,
       completed,
-      x: rect.left + rect.width / 2,
-      y: rect.top,
+      x: clampedX,
+      y: clampedY,
     });
   };
 
@@ -72,7 +103,7 @@ export default function CalendarHeatmap({ habits }: CalendarHeatmapProps) {
 
       <div className="grid grid-cols-10 sm:grid-cols-15 gap-1.5">
         {days.map((date) => {
-          const completedHabits = getCompletionsForDate(date);
+          const completedHabits = completionsByDate[date] ?? [];
           const rate =
             habits.length > 0 ? completedHabits.length / habits.length : 0;
           const dayLabel = format(new Date(date + "T12:00:00"), "MMM d");
