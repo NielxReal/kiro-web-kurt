@@ -101,7 +101,7 @@ function HabitForm({ editHabit, onClose, onSave, userCategory }: HabitFormProps)
               <button
                 key={suggestion}
                 type="button"
-                onClick={() => setName(suggestion)}
+                onClick={() => { if (!name.trim()) setName(suggestion); }}
                 className="px-3 py-1 text-sm rounded-full border border-success/40 bg-success-light text-success hover:border-success transition-colors"
               >
                 {suggestion}
@@ -226,9 +226,6 @@ export default function AddHabitModal({
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
           onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="add-habit-title"
           onKeyDown={handleKeyDown}
         >
           <motion.div
@@ -239,6 +236,9 @@ export default function AddHabitModal({
             transition={{ type: "spring", duration: 0.4 }}
             className="bg-background border border-border rounded-xl p-6 w-full max-w-md shadow-xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-habit-title"
           >
             <div className="flex items-center justify-between mb-6">
               <h2
