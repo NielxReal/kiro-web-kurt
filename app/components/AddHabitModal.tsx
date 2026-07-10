@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Habit } from "./types";
+import { UserCategory } from "./useUserCategory";
 
 const EMOJI_OPTIONS = [
   "\u{1F4A7}", "\u{1F3C3}", "\u{1F4D6}", "\u{1F9D8}", "\u{1F4AA}", "\u{1F34E}", "\u{1F634}", "\u270D\uFE0F",
@@ -12,26 +13,51 @@ const EMOJI_OPTIONS = [
   "\u{1F6B4}", "\u{1F9D1}\u200D\u{1F373}", "\u{1F4DA}", "\u{1F3B8}", "\u{1F30A}", "\u{1F415}", "\u{1F4A4}", "\u{1F964}",
 ];
 
+const STUDENT_SUGGESTIONS = [
+  "Study session",
+  "Attend class",
+  "Review notes",
+  "Exercise",
+  "Read textbook",
+];
+
+const PROFESSIONAL_SUGGESTIONS = [
+  "Morning routine",
+  "Exercise",
+  "Lunch break walk",
+  "Read",
+  "Plan tomorrow",
+];
+
 interface AddHabitModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSave: (name: string, emoji: string) => void;
   editHabit?: Habit | null;
+  userCategory?: UserCategory;
 }
 
 interface HabitFormProps {
   editHabit?: Habit | null;
   onClose: () => void;
   onSave: (name: string, emoji: string) => void;
+  userCategory?: UserCategory;
 }
 
 /**
  * Inner form component that gets remounted via key when editHabit changes,
  * ensuring fresh state without needing setState in effects.
  */
-function HabitForm({ editHabit, onClose, onSave }: HabitFormProps) {
+function HabitForm({ editHabit, onClose, onSave, userCategory }: HabitFormProps) {
   const [name, setName] = useState(editHabit?.name ?? "");
   const [emoji, setEmoji] = useState(editHabit?.emoji ?? "\u{1F3AF}");
+
+  const suggestions =
+    userCategory === "student"
+      ? STUDENT_SUGGESTIONS
+      : userCategory === "professional"
+        ? PROFESSIONAL_SUGGESTIONS
+        : null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,6 +90,26 @@ function HabitForm({ editHabit, onClose, onSave }: HabitFormProps) {
           {name.length}/50 characters
         </p>
       </div>
+
+      {suggestions && !editHabit && (
+        <div className="mb-4">
+          <label className="block text-sm font-medium text-foreground mb-2">
+            Suggestions
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {suggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => { if (!name.trim()) setName(suggestion); }}
+                className="px-3 py-1 text-sm rounded-full border border-success/40 bg-success-light text-success hover:border-success transition-colors"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-foreground mb-2">
@@ -114,6 +160,7 @@ export default function AddHabitModal({
   onClose,
   onSave,
   editHabit,
+  userCategory,
 }: AddHabitModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -179,9 +226,6 @@ export default function AddHabitModal({
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
           onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="add-habit-title"
           onKeyDown={handleKeyDown}
         >
           <motion.div
@@ -192,6 +236,9 @@ export default function AddHabitModal({
             transition={{ type: "spring", duration: 0.4 }}
             className="bg-background border border-border rounded-xl p-6 w-full max-w-md shadow-xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-habit-title"
           >
             <div className="flex items-center justify-between mb-6">
               <h2
@@ -214,6 +261,7 @@ export default function AddHabitModal({
               editHabit={editHabit}
               onClose={onClose}
               onSave={onSave}
+              userCategory={userCategory}
             />
           </motion.div>
         </motion.div>

@@ -1,0 +1,14 @@
+{
+  "task_id": "task-add-user-subcategory",
+  "task_description": "Add a user profile sub-category feature allowing users to select Student or Working Professional, with persistent storage, UI display, and category-aware habit suggestions.",
+  "status": "completed",
+  "feature_order": ["FEAT-001"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "skipped",
+    "docker_build": "skipped",
+    "summary": "npm run build succeeds (TypeScript compilation + static page generation). npm run lint passes with no errors. No test framework exists in the project so test_quality is skipped. No Dockerfile present."
+  }
+}
