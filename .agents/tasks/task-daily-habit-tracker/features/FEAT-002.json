@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement the complete Daily Habit Tracker application: all components, state management with localStorage, dark/light mode toggle, responsive design, streak tracking, and 30-day calendar heatmap.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/components/types.ts with the Habit interface: { id: string, name: string, emoji: string, createdAt: string, completedDates: string[] }",
     "Create app/components/useHabits.ts custom hook that manages habit state with React useState + localStorage sync. Include functions: addHabit, editHabit, deleteHabit, toggleHabitCompletion. Load from localStorage on mount, save on every change. Key: 'habits' in localStorage.",
